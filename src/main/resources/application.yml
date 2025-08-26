@@ -1,0 +1,33 @@
+spring:
+  data:
+    cassandra:
+      contact-points: 127.0.0.1:9042
+      local-datacenter: datacenter1
+      keyspace-name: upstart_demo
+      schema-action: create-if-not-exists
+      username: cassandra
+      password: cassandra
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: upstart-demo
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  redis:
+    host: localhost
+    port: 6379
+  cache:
+    type: redis
+
+app:
+  kafka:
+    input-topic: frontend-requests
+    output-topic: backend-responses
+
+server:
+  port: 8080
+  address: 0.0.0.0
